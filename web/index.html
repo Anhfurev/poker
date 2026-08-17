@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Table</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-deep: #070f0c;
+      --bg-mid: #0c1f18;
+      --panel: #10261f;
+      --panel-elev: #15332a;
+      --inset: #0a1814;
+      --ring: rgba(201, 162, 55, 0.35);
+      --line: #1e4a3c;
+      --text: #f2f7f4;
+      --muted: #8fb3a6;
+      --gold: #d4b44e;
+      --accent: #5ee4b8;
+      --warn: #f0c85c;
+      --danger: #ff8a8a;
+      --raise: #7dd3fc;
+      --chip-bg: #1a3d32;
+      --chip-border: #2a6b55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      background: linear-gradient(165deg, var(--bg-mid) 0%, var(--bg-deep) 55%, #050a08 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
+    }
+    .wrap {
+      max-width: 34rem;
+      margin: 0 auto;
+      padding: 16px 14px max(20px, env(safe-area-inset-bottom));
+    }
+    .top-bar {
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .sub {
+      color: var(--muted);
+      margin-top: 4px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+    .muted { color: var(--muted); }
+    .card {
+      background: linear-gradient(180deg, var(--panel-elev) 0%, var(--panel) 100%);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+    .focus-panel {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 1px rgba(201, 162, 55, 0.12), 0 8px 40px rgba(0, 0, 0, 0.45);
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+    .label {
+      color: var(--muted);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .big { font-size: 1.5rem; font-weight: 700; line-height: 1.15; color: var(--text); }
+    .action {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    }
+    .action-hint {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .action-micro {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .chips-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 480px) {
+      .chips-row { grid-template-columns: 1fr; }
+    }
+    .chip-well {
+      background: var(--inset);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .action.FOLD { color: var(--danger); }
+    .action.CHECK { color: var(--warn); }
+    .action.CALL { color: var(--accent); }
+    .action.RAISE { color: var(--raise); }
+    .action.WAIT { color: var(--muted); }
+    .cards { display: flex; flex-wrap: wrap; gap: 6px; font-size: 1.08rem; font-weight: 700; }
+    .cards.tight { gap: 5px; }
+    .pill {
+      display: inline-block;
+      padding: 9px 14px;
+      min-height: 42px;
+      line-height: 1.2;
+      border-radius: 10px;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .status-line {
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 520px) {
+      .meta-grid { grid-template-columns: 1fr; }
+    }
+    .meta-card { padding: 12px 14px; }
+    .dash-btn {
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--chip-border);
+      background: var(--chip-bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .dash-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .dash-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .dash-btn.secondary { background: var(--inset); color: var(--muted); }
+    .stack-tight > * + * { margin-top: 5px; font-size: 0.88rem; color: var(--muted); }
+    .stack-tight .big { font-size: 1.35rem; color: var(--text); margin-bottom: 2px; }
+    .shown-list { display: flex; flex-direction: column; gap: 6px; }
+    .shown-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--inset);
+      border: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+    .shown-row .nm { font-weight: 600; min-width: 0; flex: 1 1 8rem; color: var(--text); }
+    .shown-row .cards { font-size: 1.05rem; }
+    @media (max-width: 900px) {
+      .wrap { padding: 12px 12px max(16px, env(safe-area-inset-bottom)); }
+      .action { font-size: 1.9rem; }
+      .cards { font-size: 1rem; }
+    }
+    .bp-slot {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+      margin: 0 4px 4px 0;
+      vertical-align: top;
+    }
+    .bp-slot .bp-slot-hdr {
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .bp-slot input.pill {
+      font: inherit;
+      font-weight: 700;
+      min-width: 3rem;
+      min-height: 42px;
+      text-align: center;
+      color: var(--text);
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      border-radius: 10px;
+      -webkit-appearance: none;
+      appearance: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .bp-slot input.pill::placeholder {
+      color: var(--muted);
+      opacity: 0.75;
+    }
+    .bp-slot .bp-msg {
+      font-size: 0.68rem;
+      color: var(--muted);
+      min-height: 1em;
+    }
+    .bp-slot .bp-msg.ok { color: var(--accent); }
+    .bp-slot .bp-msg.err { color: var(--danger); font-size: 0.65rem; max-width: 11rem; }
+    .bp-slot input.pill:read-only {
+      opacity: 0.9;
+      cursor: default;
+    }
+    ul { margin: 0; padding-left: 18px; }
+    li { margin: 5px 0; color: var(--muted); font-size: 0.86rem; }
+    .warn { color: var(--warn); }
+    .players { display: flex; flex-wrap: wrap; gap: 6px; }
+    .player {
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--inset);
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+    .player.all-in { border-color: var(--warn); color: var(--warn); }
+    .section-spaced { margin-top: 10px; }
+    .gemini-do-now {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.28);
+      font-size: 1.06rem;
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+    .engine-banner {
+      margin: 0 0 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(90deg, rgba(212, 180, 78, 0.22) 0%, rgba(94, 228, 184, 0.12) 100%);
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      line-height: 1.25;
+    }
+    .hero-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 14px;
+      justify-content: center;
+    }
+    .hero-action-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .hero-action-pill.FOLD {
+      color: #1a0a0a;
+      background: #ff6b6b;
+      border-color: #ffb4b4;
+    }
+    .hero-action-pill.CALL {
+      color: #061612;
+      background: #5ee4b8;
+      border-color: #9ff5dc;
+    }
+    .hero-action-pill.RAISE {
+      color: #061018;
+      background: #7dd3fc;
+      border-color: #bae6fd;
+    }
+    .hero-action-pill.WAIT {
+      color: var(--muted);
+      background: var(--inset);
+      border-color: var(--line);
+      font-size: 1.1rem;
+    }
+    .spot-debug {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.28);
+      font-size: 0.74rem;
+      line-height: 1.45;
+    }
+    .spot-debug.ok { border-color: var(--accent); }
+    .spot-debug.warn { border-color: var(--warn); }
+    .spot-debug.block { border-color: var(--danger); }
+    .spot-debug .trust-badge {
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .spot-debug.ok .trust-badge { color: var(--accent); }
+    .spot-debug.warn .trust-badge { color: var(--warn); }
+    .spot-debug.block .trust-badge { color: var(--danger); }
+    .spot-debug ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+    .spot-debug pre {
+      margin: 8px 0 0;
+      font-size: 0.65rem;
+      max-height: 120px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+    .price-trust-line {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      border: 1px solid var(--line);
+    }
+    .price-trust-line.follow { border-color: var(--accent); color: var(--accent); }
+    .price-trust-line.block { border-color: var(--danger); color: #f5a8a8; }
+    .price-trust-line.review { border-color: var(--warn); color: var(--warn); }
+    .hero-action-pill.trusted { box-shadow: 0 0 0 2px var(--accent); }
+    .hero-action-pill.blocked { box-shadow: 0 0 0 2px var(--danger); opacity: 0.88; }
+    .hero-action-pill.CHECK { background: rgba(100, 180, 255, 0.25); color: #9ecfff; }
+    #exact_move_banner {
+      display: none;
+      margin: 0 0 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--accent);
+      background: rgba(0, 80, 60, 0.35);
+      text-align: center;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+    }
+    #exact_move_banner.WAIT { border-color: var(--muted); color: var(--muted); background: rgba(0,0,0,0.25); }
+    #exact_move_banner.FOLD { border-color: #888; color: #ccc; }
+    #exact_move_banner.CALL, #exact_move_banner.CHECK { border-color: #5b9bd5; color: #b8d4f0; }
+    #exact_move_banner.RAISE { border-color: var(--warn); color: #ffe08a; }
+    #exact_click_hint {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top-bar">
+      <h1>Table</h1>
+      <div class="sub" id="subtitle"></div>
+      <p id="dash_feed" class="muted" style="font-size:0.72rem;margin-top:6px;line-height:1.4;min-height:1.2em"></p>
+      <div id="dash_alerts" class="muted" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,0.22);font-size:0.8rem;line-height:1.45;color:var(--warn);white-space:pre-line"></div>
+      <details id="speed_dbg_wrap" style="display:none;margin-top:10px">
+        <summary class="muted" style="cursor:pointer;font-size:0.76rem">Speed debug (last ticks)</summary>
+        <pre id="speed_dbg_pre" style="margin-top:8px;max-height:min(32vh,260px);overflow:auto;font-size:0.66rem;line-height:1.35;white-space:pre-wrap;text-align:left;padding:10px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,0.22)"></pre>
+      </details>
+    </header>
+
+    <section class="card focus-panel" id="live_panel">
+      <div id="engine_banner" class="engine-banner">ENGINE: LOCAL GTO (HIGH AGGRESSION)</div>
+      <div id="spot_debug_panel" class="spot-debug block" style="display:none">
+        <div id="spot_debug_badge" class="trust-badge">SPOT CHECK</div>
+        <div id="spot_debug_hint" class="muted"></div>
+        <ul id="spot_debug_issues"></ul>
+        <div id="price_trust_line" class="price-trust-line review" style="display:none"></div>
+        <pre id="spot_debug_solver"></pre>
+      </div>
+      <div id="exact_move_banner" class="WAIT">
+        <span id="exact_move_text">WAIT</span>
+        <span id="exact_click_hint"></span>
+      </div>
+      <div id="hero_action_row" class="hero-action-row">
+        <span id="hero_action_pill" class="hero-action-pill WAIT">WAIT</span>
+      </div>
+      <p class="eyebrow" style="margin-bottom:8px">Detail</p>
+      <div id="simple_ai_cmd" class="action WAIT" style="margin-top:0;font-size:1.75rem">WAIT</div>
+      <div id="gemini_do_now" class="gemini-do-now" style="white-space:pre-line"></div>
+      <p id="simple_ai_reason" class="muted" style="font-size:0.82rem;margin:8px 0 0;line-height:1.4"></p>
+      <p id="simple_ai_meta" class="muted" style="font-size:0.68rem;margin-top:4px"></p>
+      <details style="margin-top:8px">
+        <summary class="muted" style="cursor:pointer;font-size:0.76rem">json</summary>
+        <pre id="simple_ai_payload" style="margin-top:8px;max-height:min(28vh,200px);overflow:auto;font-size:0.66rem;line-height:1.35;white-space:pre-wrap;text-align:left;padding:10px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,0.22)"></pre>
+      </details>
+
+      <p class="eyebrow" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);margin-bottom:8px">Gemini</p>
+      <button type="button" class="dash-btn" id="simple_ai_ask_btn" style="font-size:0.88rem;font-weight:600;padding:10px 16px;width:100%;max-width:22rem">Ask</button>
+      <p id="simple_ai_btn_msg" class="muted" style="font-size:0.72rem;margin-top:8px;min-height:1.2em"></p>
+      <p class="eyebrow" style="margin-top:14px;margin-bottom:8px">Local GTO</p>
+      <button type="button" class="dash-btn" id="gto_solve_btn" style="font-size:0.88rem;font-weight:600;padding:10px 16px;width:100%;max-width:22rem">Recalc local GTO</button>
+      <p id="gto_solve_btn_msg" class="muted" style="font-size:0.72rem;margin-top:8px;min-height:1.2em"></p>
+
+      <div class="chips-row">
+        <div class="chip-well">
+          <div class="label">Your cards <span id="hero_scope" style="font-weight:400;text-transform:none;letter-spacing:0"></span></div>
+          <div class="cards tight" id="hero">-</div>
+        </div>
+        <div class="chip-well">
+          <div class="label">Board</div>
+          <div class="cards tight" id="board">-</div>
+        </div>
+      </div>
+
+      <p class="status-line" id="status"></p>
+
+      <div class="meta-grid">
+        <div class="card meta-card">
+          <div class="label">Table</div>
+          <div class="big" id="players">0 players</div>
+          <div class="stack-tight" style="margin-top:8px">
+            <div id="pot">Pot: -</div>
+            <div id="to_call">To call: -</div>
+            <div id="balance">Your balance: -</div>
+            <div id="dealer">Dealer (D): -</div>
+            <div id="board_summary">Board: -</div>
+            <div id="price_gauge" class="muted" style="font-size:0.72rem;margin-top:10px;line-height:1.35;color:var(--warn)"></div>
+          </div>
+          <div style="margin-top:8px" class="players" id="all_in"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-footer" id="updated"></div>
+  </div>
+
+  <script>
+    function formatAmount(value) {
+      if (value === null || value === undefined || Number.isNaN(Number(value))) return "-";
+      return Number(value).toLocaleString();
+    }
+
+    function renderCards(target, cards) {
+      if (!target) {
+        return;
+      }
+      target.innerHTML = "";
+      if (!cards || cards.length === 0) {
+        target.textContent = "—";
+        return;
+      }
+      for (const card of cards) {
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        pill.textContent = card;
+        target.appendChild(pill);
+      }
+    }
+
+    function boardMetaKey(meta) {
+      if (!Array.isArray(meta) || meta.length === 0) return "";
+      return meta.map((m) => `${m.slot}:${String(m.digest || "")}`).join("|");
+    }
+
+    const _DIGEST_RE = /^[0-9a-f]{64}$/;
+
+    function squishCardInput(s) {
+      let t = String(s || "");
+      try {
+        if (typeof t.normalize === "function") {
+          t = t.normalize("NFKC");
+        }
+      } catch (_) {
+        /* ignore */
+      }
+      return t
+        .replace(/[\u200b-\u200f\ufeff\u2060-\u2063]/g, "")
+        .trim()
+        .replace(/\s+/g, "")
+        .replace(/[\uFF10-\uFF19]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xff10 + 0x30))
+        .toUpperCase();
+    }
+
+    function looksLikeTreysCardComplete(s) {
+      const c = squishCardInput(s);
+      return /^(10|[2-9]|[TJQKA])[SHDC]$/.test(c);
+    }
+
+    /** When true, POST to /api/svg-fingerprint (server coerces ``10s`` → ``Ts``, etc.). */
+    function shouldAttemptFingerprintSave(raw) {
+      const c = squishCardInput(raw);
+      if (c.length < 2) return false;
+      if (looksLikeTreysCardComplete(raw)) return true;
+      if (/^[2-9TJQKA][SHDC]$/.test(c)) return true;
+      if (c.length >= 3) return true;
+      return false;
+    }
+
+    function renderBoardEditableMeta(container, meta) {
+      if (!container || !Array.isArray(meta)) {
+        return;
+      }
+      container.innerHTML = "";
+      container.dataset.metaKey = boardMetaKey(meta);
+      const saveDelayMs = 300;
+
+      for (const row of meta) {
+        const slotEl = document.createElement("div");
+        slotEl.className = "bp-slot";
+        const hdr = document.createElement("div");
+        hdr.className = "bp-slot-hdr";
+        hdr.textContent = `Board #${row.slot}`;
+        slotEl.appendChild(hdr);
+
+        const digest = String(row.digest || "").trim().toLowerCase();
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "pill";
+        input.autocomplete = "off";
+        input.spellcheck = false;
+        input.dataset.slot = String(row.slot);
+        if (digest) {
+          input.dataset.digest = digest;
+        }
+        const initial =
+          row.label != null && String(row.label).trim() ? String(row.label).trim() : "";
+        input.placeholder = initial ? "" : "?";
+        input.value = initial;
+        input.dataset.lastCommitted = initial;
+        if (digest) {
+          input.title = `Saves to config.json → svg_card_fingerprints. SHA-256: ${digest.slice(0, 12)}…`;
+        } else {
+          input.title =
+            "Saves to config.json when a 64-char digest exists for this board slot in live status (open table; cards must expose SVG).";
+        }
+
+        const msg = document.createElement("div");
+        msg.className = "bp-msg";
+
+        function scheduleSave() {
+          if (input._saveTimer) clearTimeout(input._saveTimer);
+          input._saveTimer = setTimeout(() => {
+            input._saveTimer = null;
+            flushSave();
+          }, saveDelayMs);
+        }
+
+        async function flushSave() {
+          if (input._saveTimer) {
+            clearTimeout(input._saveTimer);
+            input._saveTimer = null;
+          }
+          const raw = input.value.trim();
+          if (!raw) {
+            return;
+          }
+          if (!shouldAttemptFingerprintSave(raw)) {
+            return;
+          }
+          const canon = squishCardInput(raw);
+          const prevCanon = squishCardInput(input.dataset.lastCommitted || "");
+          if (canon === prevCanon) {
+            return;
+          }
+          const seq = (input._saveSeq = (input._saveSeq || 0) + 1);
+          msg.textContent = "";
+          msg.className = "bp-msg";
+          let bs = parseInt(input.dataset.slot, 10);
+          if (Number.isNaN(bs)) {
+            bs = null;
+          }
+          const d = (input.dataset.digest || "").trim().toLowerCase();
+          try {
+            const res = await fetch("/api/svg-fingerprint", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                digest: d,
+                board_slot: bs,
+                label: raw,
+              }),
+            });
+            const payload = await res.json().catch(() => ({}));
+            if (seq !== input._saveSeq) {
+              return;
+            }
+            if (!res.ok || !payload.ok) {
+              msg.className = "bp-msg err";
+              msg.textContent = (payload && payload.error) || res.statusText || "Save failed";
+              return;
+            }
+            const normalized = payload.label || canon;
+            input.value = normalized;
+            input.dataset.lastCommitted = normalized;
+            const newD = (payload.digest && String(payload.digest).trim().toLowerCase()) || d;
+            if (newD && _DIGEST_RE.test(newD)) {
+              input.dataset.digest = newD;
+            }
+            msg.className = "bp-msg ok";
+            msg.textContent = "Saved to config.json";
+            setTimeout(() => {
+              if (msg.textContent === "Saved to config.json") msg.textContent = "";
+            }, 2000);
+          } catch (e) {
+            if (seq !== input._saveSeq) {
+              return;
+            }
+            msg.className = "bp-msg err";
+            msg.textContent = (e && e.message) || "Network error";
+          }
+        }
+
+        input.addEventListener("input", (ev) => {
+          if (ev.isComposing) {
+            return;
+          }
+          scheduleSave();
+          if (shouldAttemptFingerprintSave(input.value)) {
+            if (input._saveTimer) {
+              clearTimeout(input._saveTimer);
+              input._saveTimer = null;
+            }
+            flushSave();
+          }
+        });
+        input.addEventListener("compositionend", () => {
+          scheduleSave();
+          if (shouldAttemptFingerprintSave(input.value)) {
+            if (input._saveTimer) {
+              clearTimeout(input._saveTimer);
+              input._saveTimer = null;
+            }
+            flushSave();
+          }
+        });
+        input.addEventListener("blur", () => flushSave());
+        input.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            flushSave();
+          }
+        });
+
+        slotEl.appendChild(input);
+        slotEl.appendChild(msg);
+        container.appendChild(slotEl);
+      }
+    }
+
+    function syncBoardEditableFromServer(container, meta) {
+      if (!container || !Array.isArray(meta)) {
+        return;
+      }
+      const inputs = container.querySelectorAll("input[data-slot]");
+      for (const row of meta) {
+        const slot = String(row.slot);
+        for (const input of inputs) {
+          if (input.dataset.slot !== slot) {
+            continue;
+          }
+          if (document.activeElement === input) {
+            break;
+          }
+          const want =
+            row.label != null && String(row.label).trim() ? String(row.label).trim() : "";
+          const committed = (input.dataset.lastCommitted || "").trim();
+          if (input.value.trim() !== committed) {
+            break;
+          }
+          if (input.value !== want) {
+            input.value = want;
+          }
+          input.dataset.lastCommitted = want;
+          const d = String(row.digest || "").trim().toLowerCase();
+          if (d && _DIGEST_RE.test(d)) {
+            input.dataset.digest = d;
+          } else {
+            delete input.dataset.digest;
+          }
+          break;
+        }
+      }
+    }
+
+    function liveBoardForEngine(data) {
+      const direct = data.board;
+      if (Array.isArray(direct) && direct.length) {
+        return direct.map((c) => String(c || "").trim()).filter(Boolean);
+      }
+      const bpm = data.board_pattern_meta;
+      if (Array.isArray(bpm) && bpm.length) {
+        const labs = bpm
+          .map((m) => (m.label != null && String(m.label).trim()) ? String(m.label).trim() : null)
+          .filter(Boolean);
+        if (labs.length) return labs;
+      }
+      const bps = data.board_pattern_slots;
+      if (Array.isArray(bps) && bps.length) {
+        return bps.map((x) => (x != null && String(x).trim()) ? String(x).trim() : null).filter(Boolean);
+      }
+      return [];
+    }
+
+    function renderStatus(data) {
+      if (data == null || typeof data !== "object") {
+        const st = document.getElementById("status");
+        if (st) st.textContent = "Invalid status payload (not JSON object).";
+        return;
+      }
+      try {
+      window.__lastStatus = data;
+      const sub = document.getElementById("subtitle");
+      if (sub) sub.textContent = data.table_url || "";
+      const st = document.getElementById("status");
+      if (st) st.textContent = data.status || "";
+
+      const alertsEl = document.getElementById("dash_alerts");
+      const alertLines = [];
+      if (Array.isArray(data.warnings)) {
+        for (let i = 0; i < data.warnings.length; i++) {
+          const w = data.warnings[i];
+          if (w != null && String(w).trim()) alertLines.push(String(w).trim());
+        }
+      }
+      const pilot = data.pilot && typeof data.pilot === "object" ? data.pilot : null;
+      if (pilot && pilot.hint != null && String(pilot.hint).trim()) {
+        alertLines.push("Pilot: " + String(pilot.hint).trim());
+      }
+      if (Array.isArray(data.notes)) {
+        for (let j = 0; j < data.notes.length; j++) {
+          const n = data.notes[j];
+          if (n != null && String(n).trim()) alertLines.push(String(n).trim());
+        }
+      }
+      if (alertsEl) {
+        if (alertLines.length) {
+          alertsEl.style.display = "block";
+          alertsEl.textContent = alertLines.join("\n");
+        } else {
+          alertsEl.style.display = "none";
+          alertsEl.textContent = "";
+        }
+      }
+
+      const spWrap = document.getElementById("speed_dbg_wrap");
+      const spPre = document.getElementById("speed_dbg_pre");
+      if (spWrap && spPre) {
+        const spd = data.speed_debug;
+        if (spd && typeof spd === "object" && (spd.latest != null || (Array.isArray(spd.recent_ticks) && spd.recent_ticks.length))) {
+          spWrap.style.display = "block";
+          spPre.textContent = JSON.stringify(spd, null, 2);
+        } else {
+          spWrap.style.display = "none";
+          spPre.textContent = "";
+        }
+      }
+
+      const adv = data.advice && typeof data.advice === "object" ? data.advice : null;
+      const sap = data.simple_ai_panel;
+      const saCmd = document.getElementById("simple_ai_cmd");
+      const saGdn = document.getElementById("gemini_do_now");
+      const saRe = document.getElementById("simple_ai_reason");
+      const saMe = document.getElementById("simple_ai_meta");
+      const saPl = document.getElementById("simple_ai_payload");
+
+      const doLineFromSap = (p) => {
+        if (!p || typeof p !== "object") return "";
+        const dn = p.do_now != null ? String(p.do_now).trim() : "";
+        if (dn) return dn;
+        return p.tip ? String(p.tip).trim() : "";
+      };
+      const gemDo = sap ? doLineFromSap(sap) : "";
+      const gemRs = sap && sap.reason != null ? String(sap.reason).trim() : "";
+      const gemAc = sap && sap.action != null && String(sap.action).trim() ? String(sap.action).trim().toUpperCase() : "";
+      const hasGeminiPanel = !!(sap && (gemAc || gemDo || gemRs));
+
+      const eng = adv && adv.action ? String(adv.action).trim().toUpperCase() : "WAIT";
+      let displayAct = eng;
+      if (adv && adv.exact_move != null && String(adv.exact_move).trim()) {
+        displayAct = String(adv.exact_move).trim().toUpperCase();
+      } else if (adv && adv.display_action != null && String(adv.display_action).trim()) {
+        displayAct = String(adv.display_action).trim().toUpperCase();
+      } else if (eng === "CALL" && Number(data.to_call) <= 0) {
+        displayAct = "CHECK";
+      } else if (eng === "CALL" && Number(data.to_call) > 0) {
+        displayAct = `CALL ${formatAmount(data.to_call)}`;
+      } else if (eng === "RAISE" && adv && adv.bet_amount != null && Number(adv.bet_amount) > 0) {
+        displayAct = `BET ${formatAmount(adv.bet_amount)}`;
+      } else if (eng === "RAISE") {
+        displayAct = "RAISE / BET";
+      }
+      const pillType =
+        adv && adv.exact_move_pill_class
+          ? String(adv.exact_move_pill_class).toUpperCase()
+          : displayAct.startsWith("CHECK")
+            ? "CHECK"
+            : displayAct.startsWith("CALL") || displayAct.startsWith("ALL-IN")
+              ? "CALL"
+              : displayAct.startsWith("BET") || displayAct.startsWith("RAISE")
+                ? "RAISE"
+                : eng;
+      const exBanner = document.getElementById("exact_move_banner");
+      const exText = document.getElementById("exact_move_text");
+      const exHint = document.getElementById("exact_click_hint");
+      if (exBanner && exText) {
+        if (adv && (adv.exact_move || displayAct !== "WAIT")) {
+          exBanner.style.display = "block";
+          exText.textContent = displayAct;
+          const p =
+            pillType === "WAIT" || String(displayAct).includes("LOCKED") || String(displayAct).includes("BLOCKED")
+              ? "WAIT"
+              : pillType;
+          exBanner.className = p;
+          if (exHint) {
+            exHint.textContent = adv.click_hint ? String(adv.click_hint) : "";
+          }
+        } else {
+          exBanner.style.display = "none";
+        }
+      }
+      const pot = Number(data.pot);
+      const toc = Number(data.to_call);
+      const eq = adv && adv.equity != null ? Number(adv.equity) : NaN;
+      let po = adv && adv.pot_odds != null ? Number(adv.pot_odds) : NaN;
+      if (!Number.isFinite(po) && Number.isFinite(pot) && Number.isFinite(toc) && toc > 0 && pot + toc > 0) {
+        po = toc / (pot + toc);
+      }
+      const ems =
+        adv && adv.elapsed_ms != null
+          ? Number(adv.elapsed_ms)
+          : adv && adv.solver_api_elapsed_ms != null
+            ? Number(adv.solver_api_elapsed_ms)
+            : NaN;
+
+      const engBanner = document.getElementById("engine_banner");
+      if (engBanner) {
+        const cfgEng = data.config_advisor_engine != null ? String(data.config_advisor_engine).toLowerCase() : "";
+        const advEng = adv && adv.advisor_engine != null ? String(adv.advisor_engine).toLowerCase() : "";
+        if (cfgEng === "local_gto" || advEng === "local_gto" || cfgEng === "solver_api") {
+          engBanner.textContent = "ENGINE: LOCAL GTO (HIGH AGGRESSION)";
+          engBanner.style.display = "block";
+        }
+      }
+      const sd = data.spot_debug;
+      const sdPanel = document.getElementById("spot_debug_panel");
+      const sdBadge = document.getElementById("spot_debug_badge");
+      const sdHint = document.getElementById("spot_debug_hint");
+      const sdIssues = document.getElementById("spot_debug_issues");
+      const sdSolver = document.getElementById("spot_debug_solver");
+      const ptLine = document.getElementById("price_trust_line");
+      if (sdPanel && sd && typeof sd === "object") {
+        const trust = String(sd.trust || "block").toLowerCase();
+        sdPanel.style.display = "block";
+        sdPanel.className = `spot-debug ${trust === "ok" ? "ok" : trust === "warn" ? "warn" : "block"}`;
+        if (sdBadge) {
+          const ready = sd.ready_for_decision ? "READY" : "NOT READY";
+          const fp = sd.follow_pill ? " · FOLLOW" : sd.price_trust && sd.price_trust.block_bet_raise ? " · BLOCKED" : "";
+          sdBadge.textContent = `SPOT CHECK: ${trust.toUpperCase()} · ${ready}${fp}`;
+        }
+        if (sdHint) sdHint.textContent = sd.hint != null ? String(sd.hint) : "";
+        const ptr = sd.price_trust;
+        if (ptLine && ptr && typeof ptr === "object") {
+          ptLine.style.display = "block";
+          const v = String(ptr.verdict || "review");
+          ptLine.className =
+            "price-trust-line " +
+            (ptr.follow_pill ? "follow" : ptr.block_bet_raise ? "block" : "review");
+          ptLine.textContent =
+            (ptr.follow_pill ? "✓ FOLLOW — " : ptr.block_bet_raise ? "✗ BLOCKED — " : "? ") +
+            String(ptr.user_line || "") +
+            ` [engine to_call=${ptr.engine_to_call}, site hint=${ptr.site_call_hint}]`;
+        } else if (ptLine) {
+          ptLine.style.display = "none";
+        }
+        if (sdIssues) {
+          sdIssues.innerHTML = "";
+          const issues = Array.isArray(sd.issues) ? sd.issues : [];
+          for (const it of issues) {
+            const li = document.createElement("li");
+            li.textContent = String(it);
+            sdIssues.appendChild(li);
+          }
+          const ui = sd.ui;
+          if (ui && ui.ui_matches_solver === false && Array.isArray(ui.mismatch)) {
+            for (const m of ui.mismatch) {
+              const li = document.createElement("li");
+              li.textContent = "UI: " + String(m);
+              sdIssues.appendChild(li);
+            }
+          }
+        }
+        if (sdSolver && sd.solver_input) {
+          const si = sd.solver_input;
+          const ui = sd.ui || {};
+          sdSolver.textContent =
+            "→ solver: cards=" +
+            JSON.stringify(si.my_cards) +
+            " pot=" +
+            si.pot +
+            " to_call_used=" +
+            si.to_call_used_by_engine +
+            "\n→ UI pill: " +
+            (ui.published_display || ui.published_action || "—") +
+            " eq=" +
+            (ui.published_equity != null ? (Number(ui.published_equity) * 100).toFixed(1) + "%" : "—") +
+            (adv && adv.advice_held ? "\n(holding — scrape was incomplete this tick)" : "");
+        }
+      } else if (sdPanel) {
+        sdPanel.style.display = "none";
+      }
+      const heroPill = document.getElementById("hero_action_pill");
+      if (heroPill) {
+        heroPill.textContent = displayAct;
+        const pillCls =
+          pillType === "CHECK"
+            ? "CHECK"
+            : pillType === "WAIT"
+              ? "WAIT"
+              : pillType === "FOLD"
+                ? "FOLD"
+                : pillType === "CALL"
+                  ? "CALL"
+                  : "RAISE";
+        let extra = "";
+        if (adv && adv.price_trust_blocked) extra = " blocked";
+        else if (adv && adv.follow_pill) extra = " trusted";
+        else if (sd && sd.follow_pill) extra = " trusted";
+        heroPill.className = `hero-action-pill ${pillCls}${extra}`;
+      }
+
+      if (saCmd) {
+        saCmd.textContent = displayAct;
+        const cmdCls =
+          pillType === "CHECK" ? "CALL" : pillType === "WAIT" || String(displayAct).includes("LOCKED") ? "WAIT" : pillType;
+        saCmd.className = `action ${cmdCls}`;
+      }
+
+      if (saGdn) {
+        let stats = "";
+        if (Number.isFinite(eq) || Number.isFinite(po) || Number.isFinite(ems)) {
+          const eqs = Number.isFinite(eq) ? `${(eq * 100).toFixed(1)}% eq` : "— eq";
+          const pos = Number.isFinite(po) ? `${(po * 100).toFixed(1)}% to continue` : "— pot-odds line";
+          const mss = Number.isFinite(ems) ? `${ems.toFixed(0)} ms` : "—";
+          stats = `${eqs} · ${pos} · ${mss}`;
+        }
+        if (hasGeminiPanel && (gemDo || gemRs)) {
+          stats = stats ? `${stats}\nGemini: ${gemDo || gemRs}` : `Gemini: ${gemDo || gemRs}`;
+        }
+        if (!stats || !String(stats).trim()) {
+          stats = "— No equity line yet (need 2 hero cards + running advisor).";
+        }
+        saGdn.textContent = stats;
+      }
+
+      if (saRe) {
+        const dir = adv && adv.directive ? String(adv.directive).replace(/\s+/g, " ").trim().slice(0, 280) : "";
+        const rs = adv && adv.reason != null ? String(adv.reason).replace(/\s+/g, " ").trim().slice(0, 280) : "";
+        saRe.textContent = dir || rs || "";
+      }
+
+      if (saMe) {
+        const ae = adv && adv.advisor_engine != null && String(adv.advisor_engine).trim()
+          ? String(adv.advisor_engine).trim()
+          : "treys_fast";
+        saMe.textContent = hasGeminiPanel
+          ? `${ae} · Gemini snapshot`
+          : ae === "local_gto"
+            ? `${ae} · CFR+fold-equity EV · local`
+            : `${ae} · 3-key engine`;
+      }
+
+      if (saPl) {
+        const thin = adv
+          ? {
+              action: adv.action,
+              equity: adv.equity,
+              reason: adv.reason,
+              pot_odds: Number.isFinite(po) ? po : undefined,
+              advisor_engine: adv.advisor_engine,
+            }
+          : {};
+        const gemSnap = hasGeminiPanel
+          ? { source: sap.source, action: gemAc, reason: gemRs, do_now: gemDo }
+          : null;
+        saPl.textContent = JSON.stringify({ engine: thin, gemini_snapshot: gemSnap }, null, 2);
+      }
+      const pc = data.player_count != null ? data.player_count : 0;
+      const playersEl = document.getElementById("players");
+      if (playersEl) playersEl.textContent = `${pc} players at table`;
+      const potEl = document.getElementById("pot");
+      if (potEl) potEl.textContent = `Pot: ${formatAmount(data.pot)}`;
+      const toCallEl = document.getElementById("to_call");
+      if (toCallEl) toCallEl.textContent = `To call: ${formatAmount(data.to_call)}`;
+      const balEl = document.getElementById("balance");
+      if (balEl) {
+        balEl.textContent = data.hero_username
+          ? `Your balance (${data.hero_username}): ${formatAmount(data.balance)}`
+          : `Your balance: ${formatAmount(data.balance)}`;
+      }
+
+      const pg = document.getElementById("price_gauge");
+      if (pg) {
+        const pa = data.price_audit;
+        if (pa && typeof pa === "object") {
+          const bits = [];
+          if (pa.to_call_final != null) bits.push(`final ${formatAmount(pa.to_call_final)}`);
+          if (pa.to_call_primary_css != null) bits.push(`CSS ${formatAmount(pa.to_call_primary_css)}`);
+          if (pa.to_call_after_action_bar != null) bits.push(`bar ${formatAmount(pa.to_call_after_action_bar)}`);
+          if (pa.to_call_after_dom_scan != null) bits.push(`domScan ${formatAmount(pa.to_call_after_dom_scan)}`);
+          if (pa.max_seat_bet_chips != null) bits.push(`maxSeat ${formatAmount(pa.max_seat_bet_chips)}`);
+          if (pa.action_bar != null) bits.push(`bar ${formatAmount(pa.action_bar)}`);
+          if (pa.dom_scan != null) bits.push(`scan ${formatAmount(pa.dom_scan)}`);
+          if (pa.to_call_seat_derived != null) bits.push(`seat ${formatAmount(pa.to_call_seat_derived)}`);
+          if (pa.seat_math_dom != null) bits.push(`seatDOM ${formatAmount(pa.seat_math_dom)}`);
+          if (pa.scraped_ai != null) bits.push(`AI ${formatAmount(pa.scraped_ai)}`);
+          if (pa.final != null && pa.to_call_final == null) bits.push(`merge ${formatAmount(pa.final)}`);
+          pg.textContent = `Price gauge (${pa.mode || "?"}): ${bits.filter(Boolean).join(" · ")}`;
+        } else {
+          const potn = Number(data.pot);
+          const tocn = Number(data.to_call);
+          const line =
+            Number.isFinite(potn) && Number.isFinite(tocn) && tocn > 0 && potn + tocn > 0
+              ? (tocn / (potn + tocn)) * 100
+              : null;
+          pg.textContent =
+            line != null
+              ? `Pot-odds line ~${line.toFixed(1)}% (to call ${formatAmount(tocn)} vs pot ${formatAmount(potn)}). Seat/CSS trace not in payload — set hero_username + dom_selectors.`
+              : "To call reads 0. If you see a facing bet, treat CHECK advice as WRONG until seat/DOM pricing is fixed.";
+        }
+      }
+
+      const dealer = data.dealer || {};
+      const dealerName = dealer.player_name || "";
+      const dealerSeat = dealer.seat;
+      const dealerSeatLabel = dealerSeat !== undefined && dealerSeat !== null ? String(dealerSeat) : "-";
+      const dealerEl = document.getElementById("dealer");
+      if (dealerEl) {
+        dealerEl.textContent = dealerName
+          ? `Dealer (D): seat ${dealerSeatLabel} ${dealerName}`
+          : dealerSeat !== undefined && dealerSeat !== null
+            ? `Dealer (D): seat ${dealerSeat}`
+            : "Dealer (D): not shown yet";
+      }
+      const bps = data.board_pattern_slots;
+      const bpm = data.board_pattern_meta;
+      const boardSumEl = document.getElementById("board_summary");
+      if (boardSumEl) {
+        if (Array.isArray(bpm) && bpm.length > 0) {
+          const line = bpm
+            .map((m) => (m.label != null && String(m.label).trim()) ? String(m.label).trim() : "?")
+            .join(" ");
+          boardSumEl.textContent = line || "—";
+        } else if (Array.isArray(bps) && bps.length > 0) {
+          const line = bps.map((x) => (x != null && String(x).trim()) ? String(x).trim() : "?").join(" ");
+          boardSumEl.textContent = line || "—";
+        } else if (data.board && data.board.length) {
+          boardSumEl.textContent = data.board.join(" ");
+        } else {
+          boardSumEl.textContent = "—";
+        }
+      }
+
+      const heroScope = document.getElementById("hero_scope");
+      if (heroScope) heroScope.textContent = "";
+
+      renderCards(document.getElementById("hero"), data.my_cards);
+
+      const boardEl = document.getElementById("board");
+      const bpmLive = data.board_pattern_meta;
+      if (boardEl) {
+        if (Array.isArray(bpmLive) && bpmLive.length > 0) {
+          const metaKey = boardMetaKey(bpmLive);
+          const prevKey = boardEl.dataset.metaKey || "";
+          const structChanged = metaKey !== prevKey;
+          if (structChanged) {
+            renderBoardEditableMeta(boardEl, bpmLive);
+          } else {
+            syncBoardEditableFromServer(boardEl, bpmLive);
+          }
+        } else {
+          delete boardEl.dataset.metaKey;
+          renderCards(boardEl, liveBoardForEngine(data));
+        }
+      }
+
+      const allIn = document.getElementById("all_in");
+      if (allIn) {
+        allIn.innerHTML = "";
+        const allInPlayers = data.all_in_players || [];
+        if (allInPlayers.length === 0) {
+          allIn.textContent = "";
+        } else {
+          for (const name of allInPlayers) {
+            const chip = document.createElement("span");
+            chip.className = "player all-in";
+            chip.textContent = `${name} AI`;
+            allIn.appendChild(chip);
+          }
+        }
+      }
+
+      const updated = document.getElementById("updated");
+      if (updated) {
+        updated.textContent = data.updated_at ? String(data.updated_at) : "";
+      }
+      } catch (err) {
+        console.error("renderStatus", err);
+        const st = document.getElementById("status");
+        if (st) st.textContent = err && err.message ? `UI render error: ${err.message}` : "UI render error.";
+      }
+    }
+
+    function statusPollUrls() {
+      const out = [];
+      try {
+        out.push(new URL("status.json", window.location.href).href);
+      } catch (e1) {
+        out.push("status.json");
+      }
+      try {
+        out.push(String(window.location.origin || "") + "/status.json");
+      } catch (e2) {
+        /* ignore */
+      }
+      out.push("/api/dashboard-status");
+      const seen = {};
+      const uniq = [];
+      for (let i = 0; i < out.length; i++) {
+        const u = out[i];
+        if (u && !seen[u]) {
+          seen[u] = 1;
+          uniq.push(u);
+        }
+      }
+      return uniq;
+    }
+
+    async function refreshFromJson() {
+      const subtitle = document.getElementById("subtitle");
+      const st = document.getElementById("status");
+      const feed = document.getElementById("dash_feed");
+      const urls = statusPollUrls();
+      let lastErr = "";
+      for (let u = 0; u < urls.length; u++) {
+        const base = urls[u];
+        const join = base.indexOf("?") >= 0 ? "&" : "?";
+        const url = base + join + "t=" + Date.now();
+        try {
+          const response = await fetch(url, { cache: "no-store" });
+          const text = await response.text();
+          if (!response.ok) {
+            lastErr = base + " → HTTP " + response.status;
+            continue;
+          }
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch (parseErr) {
+            lastErr = base + " → invalid JSON: " + (parseErr && parseErr.message ? parseErr.message : parseErr);
+            continue;
+          }
+          renderStatus(data);
+          if (feed) {
+            feed.textContent = "Connected (" + text.length + " bytes) · " + base.split("/").slice(-2).join("/");
+          }
+          return;
+        } catch (err) {
+          lastErr = base + " → " + (err && err.message ? err.message : String(err));
+        }
+      }
+      if (subtitle) {
+        subtitle.textContent =
+          "Could not load live status — open this app at http://127.0.0.1:8765/ while python main.py runs (not file://).";
+      }
+      if (st) {
+        st.textContent = lastErr || "All status endpoints failed.";
+      }
+      if (feed) {
+        feed.textContent = "Tried: " + urls.join(" · ");
+      }
+    }
+
+    function wireDashboardButtons() {
+      const askAi = document.getElementById("simple_ai_ask_btn");
+      if (askAi && !askAi.dataset.wired) {
+        askAi.dataset.wired = "1";
+        askAi.addEventListener("click", async () => {
+          const msg = document.getElementById("simple_ai_btn_msg");
+          if (msg) msg.textContent = "";
+          try {
+            const res = await fetch("/api/simple-ai/ask", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: "{}",
+            });
+            const j = await res.json().catch(() => ({}));
+            if (!j.ok) {
+              if (msg) msg.textContent = j.error || `HTTP ${res.status}`;
+              return;
+            }
+            if (msg) msg.textContent = "";
+            await refreshFromJson();
+          } catch (e) {
+            if (msg) msg.textContent = String(e && e.message ? e.message : e);
+          }
+        });
+      }
+
+      function randomTreysHoleCards() {
+        const ranks = "23456789TJQKA".split("");
+        const suits = "shdc".split("");
+        const deck = [];
+        for (const r of ranks) for (const s of suits) deck.push(r + s);
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = deck[i];
+          deck[i] = deck[j];
+          deck[j] = t;
+        }
+        return [deck[0], deck[1]];
+      }
+
+      const gtoBtn = document.getElementById("gto_solve_btn");
+      if (gtoBtn && !gtoBtn.dataset.wired) {
+        gtoBtn.dataset.wired = "1";
+        gtoBtn.addEventListener("click", async () => {
+          const msg = document.getElementById("gto_solve_btn_msg");
+          if (msg) msg.textContent = "Local recalc…";
+          try {
+            const live = window.__lastStatus || {};
+            const liveMc = Array.isArray(live.my_cards) ? live.my_cards.filter(Boolean) : [];
+            const body =
+              liveMc.length >= 2
+                ? { precision: true }
+                : {
+                    test: true,
+                    my_cards: randomTreysHoleCards(),
+                    pot: 2000,
+                    to_call: 0,
+                    balance: 10000,
+                    precision: true,
+                  };
+            if (body.test && msg) {
+              msg.textContent = `Test spot ${body.my_cards.join(" ")} · local CFR…`;
+            }
+            const res = await fetch("/api/gto-solve", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body),
+            });
+            const j = await res.json().catch(() => ({}));
+            if (!j.ok) {
+              if (msg) msg.textContent = j.error || `HTTP ${res.status}`;
+              return;
+            }
+            const a = j.advice || {};
+            const act = a.action != null ? String(a.action).toUpperCase() : "?";
+            const disp =
+              a.display_action != null && String(a.display_action).trim()
+                ? String(a.display_action).trim().toUpperCase()
+                : act;
+            const ms = a.solver_api_elapsed_ms != null ? Number(a.solver_api_elapsed_ms) : NaN;
+            const msTxt = Number.isFinite(ms) ? `${ms.toFixed(0)} ms local` : "local";
+            const cards =
+              Array.isArray(j.my_cards) && j.my_cards.length >= 2
+                ? j.my_cards.join(" ")
+                : "";
+            const prefix = j.test_spot && cards ? `${cards} → ` : "";
+            const rsn =
+              a.reason != null
+                ? String(a.reason).replace(/\s+/g, " ").trim().slice(0, 120)
+                : "";
+            let line = prefix + `${disp} · ${msTxt}`;
+            if (rsn) line += " — " + rsn;
+            if (msg) msg.textContent = line;
+            await refreshFromJson();
+          } catch (e) {
+            if (msg) msg.textContent = String(e && e.message ? e.message : e);
+          }
+        });
+      }
+    }
+
+    (function () {
+      var feed = document.getElementById("dash_feed");
+      if (feed) feed.textContent = "Fetching live status…";
+    })();
+
+    wireDashboardButtons();
+    refreshFromJson();
+    setInterval(refreshFromJson, 450);
+  </script>
+</body>
+</html>

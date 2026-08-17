@@ -1,0 +1,761 @@
+{
+  "table_url": "https://go2win.world/?tableId=12080745",
+  "status": "Hero cards not available yet.",
+  "player_count": 9,
+  "players": [
+    {
+      "name": "Narhan0707",
+      "stack": 0.0,
+      "all_in": true,
+      "action": "All-In",
+      "action_code": "RAISE",
+      "bet_in_pot": 15250.0,
+      "seat": 0,
+      "seat_template": 0,
+      "rseat_dom_index": 0,
+      "shown_cards": [],
+      "is_hero": false
+    },
+    {
+      "name": "Doljko",
+      "stack": 12.0,
+      "all_in": false,
+      "action": "",
+      "action_code": "",
+      "bet_in_pot": 0.0,
+      "seat": 8,
+      "seat_template": 8,
+      "rseat_dom_index": 1,
+      "shown_cards": [],
+      "is_hero": false
+    },
+    {
+      "name": "bazuur99",
+      "stack": 4.0,
+      "all_in": false,
+      "action": "Fold",
+      "action_code": "FOLD",
+      "bet_in_pot": 0.0,
+      "seat": 1,
+      "seat_template": 1,
+      "rseat_dom_index": 2,
+      "shown_cards": [],
+      "is_hero": false
+    },
+    {
+      "name": "Batnaa22",
+      "stack": 14.0,
+      "all_in": false,
+      "action": "Fold",
+      "action_code": "FOLD",
+      "bet_in_pot": 0.0,
+      "seat": 7,
+      "seat_template": 7,
+      "rseat_dom_index": 3,
+      "shown_cards": [],
+      "is_hero": false
+    },
+    {
+      "name": "Saeko777",
+      "stack": 13.0,
+      "all_in": false,
+      "action": "",
+      "action_code": "",
+      "bet_in_pot": 0.0,
+      "seat": 2,
+      "seat_template": 2,
+      "rseat_dom_index": 4,
+      "shown_cards": [],
+      "is_hero": false
+    },
+    {
+      "name": "Been1",
+      "stack": 4.0,
+      "all_in": false,
+      "action": "Fold",
+      "action_code": "FOLD",
+      "bet_in_pot": 0.0,
+      "seat": 6,
+      "seat_template": 6,
+      "rseat_dom_index": 5,
+      "shown_cards": [],
+      "is_hero": false
+    },
+    {
+      "name": "Tsengel8080",
+      "stack": 0.0,
+      "all_in": true,
+      "action": "All-In",
+      "action_code": "BET",
+      "bet_in_pot": 8830.0,
+      "seat": 3,
+      "seat_template": 3,
+      "rseat_dom_index": 6,
+      "shown_cards": [],
+      "is_hero": false
+    },
+    {
+      "name": "Mamyy",
+      "stack": 5.0,
+      "all_in": false,
+      "action": "Fold",
+      "action_code": "FOLD",
+      "bet_in_pot": 0.0,
+      "seat": 5,
+      "seat_template": 5,
+      "rseat_dom_index": 7,
+      "shown_cards": [],
+      "is_hero": false
+    },
+    {
+      "name": "sniper99",
+      "stack": 7.0,
+      "all_in": false,
+      "action": "Fold",
+      "action_code": "FOLD",
+      "bet_in_pot": 0.0,
+      "seat": 4,
+      "seat_template": 4,
+      "rseat_dom_index": 8,
+      "shown_cards": [],
+      "is_hero": false
+    }
+  ],
+  "all_in_players": [
+    "Narhan0707",
+    "Tsengel8080"
+  ],
+  "my_cards": [],
+  "board": [
+    "3h",
+    "4s",
+    "8h"
+  ],
+  "board_pattern_slots": [
+    "3h",
+    "4s",
+    "8h"
+  ],
+  "board_pattern_meta": [
+    {
+      "slot": 1,
+      "digest": "4226e09ad8df8d93b7cdf804e6fd1f232f87ecbde73b961f68bdcc300a5dd258",
+      "label": "3h"
+    },
+    {
+      "slot": 2,
+      "digest": "3aa43e98c51b1a4869b7bccb71998f263b1ad497e0c4c7b17a7b215a682dad14",
+      "label": "4s"
+    },
+    {
+      "slot": 3,
+      "digest": "dda8702f9af961a11da38fde0dc25fc76cde032fb2dc8d325b45c0d44accb5b9",
+      "label": "8h"
+    }
+  ],
+  "board_slots": 3,
+  "pot": 35.0,
+  "to_call": 0.0,
+  "balance": 0.0,
+  "hero_username": "Texasing",
+  "hero_seat_index": null,
+  "hero_seat_number": null,
+  "dealer": {
+    "seat_template": 0,
+    "seat": 0,
+    "player_name": "Narhan0707"
+  },
+  "table_summary": [
+    "Dealer (D): seat 0 Narhan0707",
+    "Pot: 35",
+    "Board: 3h, 4s, 8h",
+    "Narhan0707 \u00b7 All-In \u00b7 15,250 into pot \u00b7 all-in",
+    "bazuur99 \u00b7 Fold",
+    "Batnaa22 \u00b7 Fold",
+    "Been1 \u00b7 Fold",
+    "Tsengel8080 \u00b7 All-In \u00b7 8,830 into pot \u00b7 all-in",
+    "Mamyy \u00b7 Fold",
+    "sniper99 \u00b7 Fold"
+  ],
+  "warnings": [
+    "Gemini HTML parse skipped (cooldown after recent API errors); using DOM selectors for speed.",
+    "Seat rows show 'into pot' chips but to_call is still 0: no hero seat matched (largest seat line \u2248 15,250). The real amount to call is the **current highest wager on this street minus what you already put in** (often the same as matching the last bettor when you have not matched yet). Set hero_username to your exact on-table nickname (or fix seat mapping) so max(bet_in_pot) \u2212 hero can be computed; until then the engine may use CHECK.",
+    "No seat nickname matches hero_username 'Texasing' (exact or fuzzy substring). Hole cards stay empty until it matches.",
+    "Hero username Texasing is not seated at this table"
+  ],
+  "page_title": "GoPoker",
+  "pilot": {
+    "scene": "seated_no_cards",
+    "hint": "You appear seated but hole cards are not read yet \u2014 wait for the deal, or fix hero_cards / hero_username.",
+    "should_sit_at_table": false,
+    "should_prepare_to_act": false,
+    "source": "heuristic"
+  },
+  "notes": [
+    "Dealer (D): seat 0 Narhan0707",
+    "Pot: 35",
+    "Board: 3h, 4s, 8h",
+    "Narhan0707 \u00b7 All-In \u00b7 15,250 into pot \u00b7 all-in",
+    "bazuur99 \u00b7 Fold",
+    "Batnaa22 \u00b7 Fold",
+    "Been1 \u00b7 Fold",
+    "Tsengel8080 \u00b7 All-In \u00b7 8,830 into pot \u00b7 all-in",
+    "Mamyy \u00b7 Fold",
+    "sniper99 \u00b7 Fold"
+  ],
+  "advice": null,
+  "simple_ai_panel": null,
+  "price_audit": {
+    "mode": "dom_selectors",
+    "to_call_primary_css": 0.0,
+    "to_call_after_action_bar": 0.0,
+    "to_call_seat_derived": 0.0,
+    "to_call_after_dom_scan": 0.0,
+    "to_call_final": 0.0,
+    "max_seat_bet_chips": 15250.0,
+    "hero_seat_index": null
+  },
+  "gtowizard_action_history": null,
+  "config_advisor_engine": "local_gto",
+  "solver_api_manual_only": false,
+  "pipeline_debug": [
+    {
+      "ts": "21:26:38",
+      "mono_ms": 13114803.7,
+      "step": "tick",
+      "message": "iteration start",
+      "source": "pipeline_debug"
+    },
+    {
+      "ts": "21:26:39",
+      "mono_ms": 13115925.1,
+      "step": "vision",
+      "message": "parse_table_state",
+      "pot": 35.0,
+      "to_call": 0.0,
+      "player_count": 9,
+      "hero_cards": 0,
+      "board_cards": 3,
+      "warnings": 4
+    },
+    {
+      "ts": "21:26:39",
+      "mono_ms": 13115925.2,
+      "step": "loop",
+      "message": "skip engine",
+      "reason": "hero_cards<2",
+      "status": "Hero cards not available yet."
+    }
+  ],
+  "speed_debug": {
+    "latest": {
+      "wall_ms": 1430.09,
+      "marks": [
+        {
+          "step": "vision",
+          "ms": 1428.87
+        },
+        {
+          "step": "publish_in",
+          "ms": 1429.11
+        },
+        {
+          "step": "publish_out",
+          "ms": 1429.98
+        }
+      ],
+      "sleep_ms": 0.0,
+      "interval_cfg_sec": 0.35,
+      "hero_cards": 0,
+      "engine_ran": false,
+      "vision_scrape_ms": 1428.8,
+      "vision_mode": "ai"
+    },
+    "recent_ticks": [
+      {
+        "wall_ms": 1155.44,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 1154.38
+          },
+          {
+            "step": "publish_in",
+            "ms": 1154.56
+          },
+          {
+            "step": "publish_out",
+            "ms": 1155.36
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 1154.32,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 4363.49,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 4362.37
+          },
+          {
+            "step": "publish_in",
+            "ms": 4362.58
+          },
+          {
+            "step": "publish_out",
+            "ms": 4363.4
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 4362.31,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 1135.05,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 1133.98
+          },
+          {
+            "step": "publish_in",
+            "ms": 1134.16
+          },
+          {
+            "step": "publish_out",
+            "ms": 1134.97
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 1133.92,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 920.69,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 919.58
+          },
+          {
+            "step": "publish_in",
+            "ms": 919.75
+          },
+          {
+            "step": "publish_out",
+            "ms": 920.62
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 919.51,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 900.25,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 899.18
+          },
+          {
+            "step": "publish_in",
+            "ms": 899.35
+          },
+          {
+            "step": "publish_out",
+            "ms": 900.17
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 899.12,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 1192.52,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 1191.43
+          },
+          {
+            "step": "publish_in",
+            "ms": 1191.61
+          },
+          {
+            "step": "publish_out",
+            "ms": 1192.44
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 1191.37,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 1132.91,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 1131.41
+          },
+          {
+            "step": "publish_in",
+            "ms": 1131.6
+          },
+          {
+            "step": "publish_out",
+            "ms": 1132.83
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 1131.35,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 998.45,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 997.42
+          },
+          {
+            "step": "publish_in",
+            "ms": 997.6
+          },
+          {
+            "step": "publish_out",
+            "ms": 998.37
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 997.36,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 1039.65,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 1038.64
+          },
+          {
+            "step": "publish_in",
+            "ms": 1038.81
+          },
+          {
+            "step": "publish_out",
+            "ms": 1039.58
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 1038.59,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 1187.9,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 1186.88
+          },
+          {
+            "step": "publish_in",
+            "ms": 1187.05
+          },
+          {
+            "step": "publish_out",
+            "ms": 1187.83
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 1186.82,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 1246.69,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 1245.63
+          },
+          {
+            "step": "publish_in",
+            "ms": 1245.79
+          },
+          {
+            "step": "publish_out",
+            "ms": 1246.59
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 1245.56,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 1018.17,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 1017.07
+          },
+          {
+            "step": "publish_in",
+            "ms": 1017.25
+          },
+          {
+            "step": "publish_out",
+            "ms": 1018.09
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 1017.01,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 1331.13,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 1330.06
+          },
+          {
+            "step": "publish_in",
+            "ms": 1330.24
+          },
+          {
+            "step": "publish_out",
+            "ms": 1331.04
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 1330.0,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 1253.08,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 1251.89
+          },
+          {
+            "step": "publish_in",
+            "ms": 1252.11
+          },
+          {
+            "step": "publish_out",
+            "ms": 1252.98
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 1251.83,
+        "vision_mode": "ai"
+      },
+      {
+        "wall_ms": 1430.09,
+        "marks": [
+          {
+            "step": "vision",
+            "ms": 1428.87
+          },
+          {
+            "step": "publish_in",
+            "ms": 1429.11
+          },
+          {
+            "step": "publish_out",
+            "ms": 1429.98
+          }
+        ],
+        "sleep_ms": 0.0,
+        "interval_cfg_sec": 0.35,
+        "hero_cards": 0,
+        "engine_ran": false,
+        "vision_scrape_ms": 1428.8,
+        "vision_mode": "ai"
+      }
+    ]
+  },
+  "spot_debug": {
+    "trust": "block",
+    "ready_for_decision": false,
+    "issues": [
+      "hero: need exactly 2 cards in my_cards",
+      "balance is 0 \u2014 stack not read",
+      "table has large seat bets (max 15250) but effective to_call=0 \u2014 facing action likely",
+      "pilot scene='seated_no_cards' \u2014 not a decision moment",
+      "scrape warning: to_call unreliable"
+    ],
+    "solver_input": {
+      "my_cards": [],
+      "board": [
+        "3h",
+        "4s",
+        "8h"
+      ],
+      "pot": 35.0,
+      "to_call_scraped": 0.0,
+      "to_call_effective": 0.0,
+      "to_call_used_by_engine": 0.0,
+      "balance": 0.0,
+      "player_count": 9,
+      "hero_username": "Texasing",
+      "hero_seat_index": null,
+      "status": "Hero cards not available yet.",
+      "table_summary_tail": [
+        "bazuur99 \u00b7 Fold",
+        "Batnaa22 \u00b7 Fold",
+        "Been1 \u00b7 Fold",
+        "Tsengel8080 \u00b7 All-In \u00b7 8,830 into pot \u00b7 all-in",
+        "Mamyy \u00b7 Fold",
+        "sniper99 \u00b7 Fold"
+      ],
+      "warnings": [
+        "Gemini HTML parse skipped (cooldown after recent API errors); using DOM selectors for speed.",
+        "Seat rows show 'into pot' chips but to_call is still 0: no hero seat matched (largest seat line \u2248 15,250). The real amount to call is the **current highest wager on this street minus what you already ",
+        "No seat nickname matches hero_username 'Texasing' (exact or fuzzy substring). Hole cards stay empty until it matches.",
+        "Hero username Texasing is not seated at this table"
+      ],
+      "price_audit": {
+        "to_call_primary_css": 0.0,
+        "to_call_after_action_bar": 0.0,
+        "to_call_seat_derived": 0.0,
+        "to_call_final": 0.0,
+        "max_seat_bet_chips": 15250.0,
+        "hero_seat_index": null
+      },
+      "players_bets": [
+        {
+          "name": "Narhan0707",
+          "bet_in_pot": 15250.0,
+          "is_hero": false,
+          "action_code": "RAISE"
+        },
+        {
+          "name": "Doljko",
+          "bet_in_pot": 0.0,
+          "is_hero": false,
+          "action_code": ""
+        },
+        {
+          "name": "bazuur99",
+          "bet_in_pot": 0.0,
+          "is_hero": false,
+          "action_code": "FOLD"
+        },
+        {
+          "name": "Batnaa22",
+          "bet_in_pot": 0.0,
+          "is_hero": false,
+          "action_code": "FOLD"
+        },
+        {
+          "name": "Saeko777",
+          "bet_in_pot": 0.0,
+          "is_hero": false,
+          "action_code": ""
+        },
+        {
+          "name": "Been1",
+          "bet_in_pot": 0.0,
+          "is_hero": false,
+          "action_code": "FOLD"
+        },
+        {
+          "name": "Tsengel8080",
+          "bet_in_pot": 8830.0,
+          "is_hero": false,
+          "action_code": "BET"
+        },
+        {
+          "name": "Mamyy",
+          "bet_in_pot": 0.0,
+          "is_hero": false,
+          "action_code": "FOLD"
+        },
+        {
+          "name": "sniper99",
+          "bet_in_pot": 0.0,
+          "is_hero": false,
+          "action_code": "FOLD"
+        }
+      ],
+      "engine_spot_valid": false
+    },
+    "ui": {
+      "published_action": "WAIT",
+      "published_display": "WAIT",
+      "published_equity": null,
+      "solver_provider": null,
+      "advice_gated": false,
+      "advice_held": false,
+      "ui_matches_solver": true,
+      "mismatch": []
+    },
+    "price_trust": {
+      "verdict": "wait",
+      "follow_pill": false,
+      "block_bet_raise": false,
+      "trust_fold": false,
+      "facing_call_suspected": true,
+      "prices_aligned": false,
+      "free_street_ok": false,
+      "engine_to_call": 0.0,
+      "site_call_hint": 0.0,
+      "max_seat_bet": 15250.0,
+      "published_action": "WAIT",
+      "equity": null,
+      "reasons": [
+        "seat bets up to 15250 but engine to_call=0"
+      ],
+      "user_line": "Wait \u2014 no action to follow."
+    },
+    "hint": "Wait \u2014 no action to follow.",
+    "follow_pill": false
+  },
+  "status_seq": 1271,
+  "updated_at": "2026-08-08T13:26:39.826930+00:00"
+}

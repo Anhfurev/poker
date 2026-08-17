@@ -1,0 +1,16 @@
+{
+  "vision_mode": "selectors",
+  "dashboard_port": 8765,
+  "dom_selectors": {
+    "hero_cards": ".r-seat.active .card-holder .hole-card",
+    "board_cards": ".r-table-cards .r-card",
+    "pot_total": ".r-main-pot .value, .r-main-pot",
+    "my_balance": ".r-seat.active .player-cash",
+    "to_call": ".r-action-buttons .pa-call .value",
+    "player_seats": ".r-seat",
+    "all_in_markers": "",
+    "page_url_contains": "",
+    "page_title_contains": ""
+  },
+  "svg_card_fingerprints": {}
+}
